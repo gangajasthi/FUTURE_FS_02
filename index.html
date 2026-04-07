@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini CRM - Lead Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9Z" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M9 6V4.8A1.8 1.8 0 0 1 10.8 3h2.4A1.8 1.8 0 0 1 15 4.8V6" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M4 11h16" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+      </div>
+      <h1>Welcome back</h1>
+      <p>Sign in to your CRM dashboard</p>
+
+      <form id="loginForm" novalidate>
+        <label for="loginEmail" class="field-label">Email</label>
+        <input id="loginEmail" type="email" value="admin@crm.com" autocomplete="email" required />
+
+        <label for="loginPassword" class="field-label">Password</label>
+        <div class="password-wrap">
+          <input id="loginPassword" type="password" value="admin123" autocomplete="current-password" required />
+          <button id="togglePassword" type="button" class="password-toggle">Show</button>
+        </div>
+
+        <div id="loginError" class="error-text hidden">Invalid email or password</div>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div class="login-note">Demo credentials filled automatically</div>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <div class="brand-title">LeadFlow</div>
+            <div class="brand-subtitle">CRM Dashboard</div>
+          </div>
+        </div>
+
+        <nav id="sidebarNav" class="nav-links">
+          <button class="nav-link active" data-view="dashboard">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 3h8v8H3V3Zm10 0h8v5h-8V3ZM3 13h5v8H3v-8Zm7 3h11v5H10v-5Z" fill="currentColor"/></svg>
+            </span>
+            <span class="label">Dashboard</span>
+          </button>
+          <button class="nav-link" data-view="all">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M16 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 2c-2.8 0-8 1.4-8 4.2V21h16v-2.8c0-2.8-5.2-4.2-8-4.2ZM8 14c-.35 0-.73.02-1.12.06C4.96 14.25 1 15.2 1 18.2V21h5v-2.8c0-1.68.9-3.05 2.72-4.06A8.4 8.4 0 0 0 8 14Z" fill="currentColor"/></svg>
+            </span>
+            <span class="label">All Leads</span>
+          </button>
+          <button class="nav-link" data-view="new">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" fill="currentColor"/></svg>
+            </span>
+            <span class="label">New Leads</span>
+          </button>
+          <button class="nav-link" data-view="contacted">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.48a1 1 0 0 1 1 1c0 1.28.2 2.5.57 3.6a1 1 0 0 1-.24 1l-2.2 2.2Z" fill="currentColor"/></svg>
+            </span>
+            <span class="label">Contacted</span>
+          </button>
+          <button class="nav-link" data-view="converted">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m9.55 18.2-4.4-4.4 1.4-1.4 3 3 7.9-7.9 1.4 1.4-9.3 9.3Z" fill="currentColor"/></svg>
+            </span>
+            <span class="label">Converted</span>
+          </button>
+          <button class="nav-link" data-view="lost">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.3 12.9-1.4 1.4-2.9-2.9-2.9 2.9-1.4-1.4 2.9-2.9-2.9-2.9 1.4-1.4 2.9 2.9 2.9-2.9 1.4 1.4-2.9 2.9 2.9 2.9Z" fill="currentColor"/></svg>
+            </span>
+            <span class="label">Lost</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="admin-card">
+          <div class="admin-avatar">AD</div>
+          <div>
+            <div class="admin-name">Admin User</div>
+            <div class="admin-email">admin@crm.com</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-block">Logout</button>
+      </div>
+    </aside>
+
+    <div id="backdrop" class="sidebar-backdrop"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="hamburger" class="hamburger" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div>
+          <h2 id="pageTitle">Dashboard Overview</h2>
+          <div id="pageSubTitle" class="sub-title">Track and manage incoming business leads</div>
+        </div>
+        <div class="topbar-actions">
+          <button id="quickAddBtn" class="btn btn-primary">+ Add Lead</button>
+        </div>
+      </header>
+
+      <section id="dashboardSection" class="content-section">
+        <div class="stats-grid">
+          <article class="card stat-card">
+            <div class="stat-icon info">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Total Leads</div>
+            <div class="stat-trend" id="trendTotal">+0 this week</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-icon neutral">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <div class="stat-value" id="statNew">0</div>
+            <div class="stat-label">New Leads</div>
+            <div class="stat-trend" id="trendNew">+0 this week</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-icon warning">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.48a1 1 0 0 1 1 1c0 1.28.2 2.5.57 3.6a1 1 0 0 1-.24 1l-2.2 2.2Z" fill="currentColor"/></svg>
+            </div>
+            <div class="stat-value" id="statContacted">0</div>
+            <div class="stat-label">Contacted</div>
+            <div class="stat-trend" id="trendContacted">+0 this week</div>
+          </article>
+          <article class="card stat-card">
+            <div class="stat-icon success">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m9.5 17.3-4-4 1.4-1.4 2.6 2.6 7.6-7.6 1.4 1.4-9 9Z" fill="currentColor"/></svg>
+            </div>
+            <div class="stat-value" id="statConverted">0</div>
+            <div class="stat-label">Converted</div>
+            <div class="stat-trend" id="trendConverted">+0 this week</div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card">
+            <div class="card-header">
+              <h3>Recent Leads</h3>
+            </div>
+            <div class="table-wrap compact">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentLeadsBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Lead Sources</h3>
+            </div>
+            <div id="sourceBars" class="source-bars"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="leadsSection" class="content-section hidden">
+        <div class="toolbar card">
+          <div class="toolbar-left">
+            <input id="searchInput" class="input" type="text" placeholder="Search by name, email, company" />
+          </div>
+          <div class="toolbar-mid">
+            <select id="statusFilter" class="select">
+              <option value="all">All Status</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="converted">Converted</option>
+              <option value="lost">Lost</option>
+            </select>
+            <select id="sourceFilter" class="select">
+              <option value="all">All Sources</option>
+              <option value="Website Form">Website Form</option>
+              <option value="Social Media">Social Media</option>
+              <option value="Referral">Referral</option>
+              <option value="Cold Outreach">Cold Outreach</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <button id="addLeadBtn" class="btn btn-primary">+ Add Lead</button>
+          </div>
+        </div>
+
+        <article class="card leads-table-card">
+          <div class="table-wrap desktop-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Company</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Date Added</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="mobileLeadCards" class="mobile-lead-cards"></div>
+
+          <div class="table-footer">
+            <div id="tableCount">Showing 0 of 0 leads</div>
+            <div class="pagination-dots" aria-hidden="true">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="leadModalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="leadModalTitle">Add Lead</h3>
+        <button id="closeLeadModal" class="icon-btn">&times;</button>
+      </div>
+
+      <form id="leadForm" novalidate>
+        <input type="hidden" id="leadId" />
+
+        <div class="form-grid two-col">
+          <div class="field">
+            <label class="field-label" for="leadName">Full Name*</label>
+            <input id="leadName" class="input" type="text" />
+            <small id="errorName" class="error-text hidden"></small>
+          </div>
+          <div class="field">
+            <label class="field-label" for="leadEmail">Email Address*</label>
+            <input id="leadEmail" class="input" type="email" />
+            <small id="errorEmail" class="error-text hidden"></small>
+          </div>
+          <div class="field">
+            <label class="field-label" for="leadPhone">Phone Number</label>
+            <input id="leadPhone" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="leadCompany">Company Name</label>
+            <input id="leadCompany" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="leadSource">Lead Source</label>
+            <select id="leadSource" class="select">
+              <option value="Website Form">Website Form</option>
+              <option value="Social Media">Social Media</option>
+              <option value="Referral">Referral</option>
+              <option value="Cold Outreach">Cold Outreach</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="leadStatus">Status</label>
+            <select id="leadStatus" class="select">
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="converted">Converted</option>
+              <option value="lost">Lost</option>
+            </select>
+          </div>
+          <div class="field full-col">
+            <label class="field-label" for="leadWebsite">Website URL</label>
+            <input id="leadWebsite" class="input" type="url" placeholder="https://example.com" />
+          </div>
+          <div class="field full-col">
+            <label class="field-label" for="leadNotes">Notes</label>
+            <textarea id="leadNotes" class="textarea" rows="3" placeholder="Add follow-up context"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelLeadModal" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="submitLeadBtn" type="submit" class="btn btn-primary" disabled>Save Lead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="deleteModalOverlay" class="modal-overlay hidden small">
+    <div class="delete-card">
+      <div class="delete-icon">!</div>
+      <h3>Delete this lead?</h3>
+      <p id="deleteLeadName" class="delete-name"></p>
+      <p class="delete-note">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+        <button id="confirmDeleteBtn" class="btn btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+  <aside id="leadDrawer" class="lead-drawer">
+    <div class="drawer-header">
+      <h3>Lead Detail</h3>
+      <button id="closeDrawerBtn" class="icon-btn">&times;</button>
+    </div>
+    <div id="drawerContent" class="drawer-content"></div>
+  </aside>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
